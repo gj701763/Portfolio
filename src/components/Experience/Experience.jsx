@@ -1,4 +1,3 @@
-import React from "react";
 import techAimLogo from "../../assets/1234.png";
 import gavkariLogo from "../../assets/gavkariLogowithback.png";
 
@@ -7,7 +6,8 @@ const experiences = [
     id: 0,
     role: "Java FullStack Developer",
     company: "TechAim",
-    date: "Jul 2026 – Present • 2 mos",
+    date: "Jul 2026 – Present",
+    startDate: new Date(2026, 6, 14),
     location: "Pune, Maharashtra • Remote",
     img: techAimLogo,
     desc: "Joining TECHAIM as a Java FullStack Developer to design, develop, and maintain high-performance end-to-end web applications.",
@@ -126,6 +126,18 @@ const experiences = [
   },
 ];
 
+const getCompletedMonths = (startDate, currentDate = new Date()) => {
+  const monthDifference =
+    (currentDate.getFullYear() - startDate.getFullYear()) * 12 +
+    currentDate.getMonth() -
+    startDate.getMonth();
+
+  return Math.max(
+    0,
+    monthDifference - (currentDate.getDate() < startDate.getDate() ? 1 : 0),
+  );
+};
+
 const Experience = () => {
   return (
     <section
@@ -149,6 +161,9 @@ const Experience = () => {
         {/* Experience Entries */}
         {experiences.map((experience, index) => {
           const isTechAim = experience.company === "TechAim";
+          const monthsInRole = experience.startDate
+            ? getCompletedMonths(experience.startDate)
+            : null;
 
           return (
             <div
@@ -204,6 +219,8 @@ const Experience = () => {
                     </div>
                     <p className="mt-2 text-sm text-gray-500">
                       {experience.date}
+                      {monthsInRole !== null &&
+                        ` • ${monthsInRole} ${monthsInRole === 1 ? "mo" : "mos"}`}
                     </p>
                   </div>
                 </div>
